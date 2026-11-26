@@ -1,0 +1,8 @@
+node_modules/
+*.bak
+*.bak-*
+.device*.json
+publish.log
+state.json
+.DS_Store
+Thumbs.db

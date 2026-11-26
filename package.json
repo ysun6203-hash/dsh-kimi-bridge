@@ -1,0 +1,65 @@
+{
+  "name": "dsh-kimi-bridge",
+  "version": "1.0.0",
+  "description": "Kimi as a second brain for DeepSeek Harness: chat with Moonshot from any session, fetch pages through the local VPN proxy, and keep the DSH + Kimi wallet total on one page. · Kimi 桥：把 Kimi 接成随手可用的第二大脑，经本地代理抓外网，并把 DSH 与 Kimi 的余额合在一处盯着花。",
+  "license": "MIT",
+  "author": "ysun6203-hash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ysun6203-hash/dsh-kimi-bridge.git"
+  },
+  "homepage": "https://github.com/ysun6203-hash/dsh-kimi-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/ysun6203-hash/dsh-kimi-bridge/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "kimi",
+    "moonshot",
+    "proxy",
+    "vpn",
+    "balance",
+    "llm"
+  ],
+  "type": "module",
+  "scripts": {
+    "test": "node test/host.mjs && node test/proxy-tunnel.mjs && node test/kimi-api.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/*.png",
+    "test/*.mjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}
